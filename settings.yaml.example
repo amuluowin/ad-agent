@@ -1,0 +1,42 @@
+# Amazon广告管理Agent配置文件
+# 将此文件重命名为settings.yaml并填写您的配置
+
+# OpenAI配置
+openai:
+  # 模型名称，默认使用gpt-4o
+  model: "gpt-4o"
+  
+  # 您的OpenAI API密钥
+  # 注意：在生产环境中，请使用环境变量或其他安全方式管理API密钥
+  api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  
+  # OpenAI API基础URL，使用默认值即可
+  # 如果您使用的是自定义API端点，可以修改此值
+  base_url: "https://api.openai.com/v1"
+  
+  # 温度参数，控制生成内容的随机性
+  # 较低的值(如0.2)会生成更确定、更集中的内容
+  # 较高的值(如0.8)会生成更多样化、更有创意的内容
+  temperature: 0.7
+
+# Amazon广告配置
+amazon:
+  # 这里可以配置Amazon广告API相关参数
+  # 在当前的演示版本中，我们使用的是模拟数据
+  # 实际集成Amazon广告API时，需要在这里添加相应的配置
+  use_mock_data: true
+  
+  # 模拟数据的时间范围（天）
+  mock_data_days: 7
+
+# Agent配置
+agent:
+  # 是否启用详细日志输出
+  verbose: false
+  
+  # 是否自动执行大模型生成的优化建议
+  # 设置为false时，会生成建议但不会自动执行
+  auto_execute_optimizations: false
+  
+  # 对话历史保留的最大消息数
+  max_history_messages: 10
